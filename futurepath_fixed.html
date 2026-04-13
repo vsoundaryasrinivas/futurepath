@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FuturePath AI — Career Guidance</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06080f;--s1:#0c1020;--s2:#111827;--glass:rgba(99,179,237,.06);
+  --border:rgba(99,179,237,.15);--border2:rgba(255,255,255,.07);
+  --p1:#3b82f6;--p2:#60a5fa;--p3:#93c5fd;--acc:#34d399;--acc2:#f59e0b;
+  --warn:#f97316;--text:#e8edf5;--muted:#6b7a99;--danger:#f87171;
+  --r8:8px;--r12:12px;--r16:16px;--r24:24px;
+}
+html,body{height:100%;font-family:'Cabinet Grotesk',sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:
+  linear-gradient(rgba(59,130,246,.03) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(59,130,246,.03) 1px,transparent 1px);
+  background-size:48px 48px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.8}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:drift 18s ease-in-out infinite}
+.o1{width:500px;height:500px;background:rgba(59,130,246,.12);top:-180px;left:-100px;animation-delay:0s}
+.o2{width:400px;height:400px;background:rgba(52,211,153,.08);bottom:-120px;right:-80px;animation-delay:-6s}
+.o3{width:300px;height:300px;background:rgba(245,158,11,.06);top:45%;left:35%;animation-delay:-12s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.05)}66%{transform:translate(-20px,40px) scale(.95)}}
+.page{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:10}
+.page.active{opacity:1;pointer-events:all}
+.login-wrap{width:460px;max-width:95vw;background:rgba(12,16,32,.95);border:1px solid var(--border);border-radius:28px;padding:48px 44px;backdrop-filter:blur(40px);position:relative;overflow:hidden}
+.login-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p2),var(--acc),transparent)}
+.l-logo{display:flex;align-items:center;gap:14px;margin-bottom:40px}
+.l-icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--p1),var(--acc));display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 0 40px rgba(59,130,246,.3)}
+.l-brand{font-family:'Clash Display',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.5px;background:linear-gradient(135deg,#fff,var(--p3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.l-title{font-family:'Clash Display',sans-serif;font-size:30px;font-weight:700;line-height:1.2;margin-bottom:8px;letter-spacing:-.5px}
+.l-sub{color:var(--muted);font-size:14px;margin-bottom:36px;line-height:1.6}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:11px;font-weight:700;color:var(--p3);margin-bottom:8px;letter-spacing:1.2px;text-transform:uppercase}
+.field input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r12);padding:14px 18px;color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-size:15px;transition:all .3s;outline:none}
+.field input:focus{border-color:var(--p1);background:rgba(59,130,246,.07);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.field input::placeholder{color:var(--muted)}
+.btn-p{width:100%;padding:15px;border:none;border-radius:var(--r12);cursor:pointer;background:linear-gradient(135deg,var(--p1),#1d4ed8);color:#fff;font-family:'Clash Display',sans-serif;font-size:16px;font-weight:600;letter-spacing:.3px;transition:all .3s;position:relative;overflow:hidden}
+.btn-p::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);opacity:0;transition:.3s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(59,130,246,.4)}
+.btn-p:hover::after{opacity:1}
+.l-footer{text-align:center;margin-top:20px;font-size:13px;color:var(--muted)}
+.l-footer span{color:var(--p2);cursor:pointer}
+#appPage{position:fixed;inset:0;display:flex;opacity:0;pointer-events:none;transition:opacity .5s;z-index:10}
+#appPage.active{opacity:1;pointer-events:all}
+.sidebar{width:256px;min-width:256px;height:100%;background:rgba(6,8,15,.97);border-right:1px solid var(--border2);display:flex;flex-direction:column;position:relative;z-index:20;transition:.35s}
+.sb-hd{padding:18px 16px;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:10px}
+.sb-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--p1),var(--acc));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.sb-brand{font-family:'Clash Display',sans-serif;font-weight:700;font-size:16px;background:linear-gradient(135deg,#fff,var(--p3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sb-nav{padding:10px 8px;flex:1;overflow-y:auto}
+.sb-sec{padding:10px 12px 5px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:2px;border-radius:var(--r8);cursor:pointer;transition:.2s;font-size:13.5px;color:var(--muted)}
+.sb-item:hover{background:rgba(59,130,246,.08);color:var(--text)}
+.sb-item.active{background:rgba(59,130,246,.12);color:var(--p2);border:1px solid rgba(59,130,246,.2)}
+.sb-item .ic{font-size:15px;min-width:18px;text-align:center}
+.sb-div{height:1px;background:var(--border2);margin:6px 14px}
+.sb-hist{padding:0 8px;display:flex;flex-direction:column;gap:2px}
+.sb-foot{padding:10px;border-top:1px solid var(--border2);margin-top:auto}
+.sb-user{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(255,255,255,.03);border-radius:var(--r12);border:1px solid var(--border2)}
+.sb-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--p1),var(--acc));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.sb-un{font-size:13px;font-weight:600}
+.sb-ur{font-size:11px;color:var(--muted)}
+.main{flex:1;display:flex;flex-direction:column;height:100%;overflow:hidden;z-index:10}
+.topbar{padding:12px 22px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border2);background:rgba(6,8,15,.9);backdrop-filter:blur(20px);flex-shrink:0}
+.tb-title{font-family:'Clash Display',sans-serif;font-size:16px;font-weight:600;flex:1;letter-spacing:-.3px}
+.tb-btn{padding:7px 14px;border-radius:var(--r8);border:1px solid var(--border2);background:transparent;color:var(--muted);font-family:'Cabinet Grotesk',sans-serif;font-size:13px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px}
+.tb-btn:hover{border-color:var(--border);color:var(--text);background:rgba(255,255,255,.04)}
+.tb-btn.danger:hover{border-color:rgba(248,113,113,.3);color:var(--danger);background:rgba(248,113,113,.06)}
+.panel{display:none;flex:1;overflow:hidden;flex-direction:column}
+.panel.active{display:flex}
+.chat-msgs{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+.chat-msgs::-webkit-scrollbar{width:3px}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.msg{display:flex;gap:10px;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse}
+.msg-ava{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.msg.ai .msg-ava{background:linear-gradient(135deg,var(--p1),var(--acc));color:#fff}
+.msg.user .msg-ava{background:linear-gradient(135deg,var(--acc2),var(--warn));color:#fff}
+.msg-inner{max-width:76%}
+.msg-name{font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:600;letter-spacing:.3px}
+.msg.user .msg-name{text-align:right}
+.msg-bub{padding:13px 16px;border-radius:16px;font-size:14.5px;line-height:1.7}
+.msg.ai .msg-bub{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.14);border-top-left-radius:4px;color:var(--text)}
+.msg.user .msg-bub{background:linear-gradient(135deg,#1e40af,#1d4ed8);color:#fff;border-top-right-radius:4px;box-shadow:0 4px 20px rgba(59,130,246,.25)}
+.msg-bub strong{color:var(--p3)}
+.msg.user .msg-bub strong{color:rgba(255,255,255,.92)}
+.msg-bub ul{padding-left:16px;margin:6px 0}
+.msg-bub li{margin-bottom:3px}
+.career-cards{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.c-card{background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.18);border-radius:var(--r12);padding:14px 16px;cursor:pointer;transition:.25s}
+.c-card:hover{border-color:var(--p1);background:rgba(59,130,246,.1);transform:translateX(3px)}
+.c-card-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.c-emoji{font-size:22px}
+.c-name{font-family:'Clash Display',sans-serif;font-size:15px;font-weight:600;letter-spacing:-.3px}
+.c-degree{font-size:12px;color:var(--muted);margin-top:1px}
+.c-match{font-size:11px;font-weight:700;color:var(--acc);margin-left:auto;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2);padding:3px 9px;border-radius:999px}
+.c-pills{display:flex;flex-wrap:wrap;gap:5px}
+.c-pill{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(59,130,246,.1);color:var(--p3);border:1px solid rgba(59,130,246,.15)}
+.c-pill.g{background:rgba(52,211,153,.08);color:var(--acc);border-color:rgba(52,211,153,.2)}
+.c-pill.a{background:rgba(245,158,11,.08);color:var(--acc2);border-color:rgba(245,158,11,.2)}
+
+/* ═══════════════════════════════════════════════
+   FIXED FLOWCHART / ROADMAP STYLES
+   ═══════════════════════════════════════════════ */
+.roadmap-container{
+  margin-top:12px;
+  background:rgba(6,8,15,.7);
+  border:1px solid rgba(59,130,246,.2);
+  border-radius:var(--r16);
+  padding:20px;
+  overflow-x:auto;
+}
+.roadmap-container.inline{
+  border:1px solid rgba(59,130,246,.15);
+  background:rgba(6,8,15,.5);
+}
+.flowchart-title{
+  font-family:'Clash Display',sans-serif;
+  font-size:14px;font-weight:700;
+  color:var(--p2);
+  margin-bottom:18px;
+  display:flex;align-items:center;gap:8px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(59,130,246,.12);
+}
+/* The main vertical flow wrapper */
+.fc-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+  position:relative;
+}
+/* Each step row = node + connector below */
+.fc-row{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  position:relative;
+}
+/* The step box */
+.fc-box{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  background:rgba(59,130,246,.07);
+  border:1px solid rgba(59,130,246,.2);
+  border-radius:14px;
+  padding:14px 16px;
+  transition:.25s;
+  position:relative;
+  width:100%;
+}
+.fc-box:hover{
+  border-color:var(--p1);
+  background:rgba(59,130,246,.13);
+  box-shadow:0 0 20px rgba(59,130,246,.1);
+}
+.fc-box.final{
+  background:rgba(52,211,153,.08);
+  border-color:rgba(52,211,153,.3);
+}
+.fc-box.final:hover{
+  border-color:var(--acc);
+  box-shadow:0 0 20px rgba(52,211,153,.15);
+}
+/* Circle number badge on left */
+.fc-num{
+  width:32px;height:32px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--p1),#1d4ed8);
+  color:#fff;
+  font-family:'DM Mono',monospace;
+  font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 0 12px rgba(59,130,246,.4);
+}
+.fc-box.final .fc-num{
+  background:linear-gradient(135deg,var(--acc),#059669);
+  box-shadow:0 0 12px rgba(52,211,153,.4);
+}
+.fc-content{flex:1}
+.fc-step-label{
+  font-size:10px;font-weight:700;
+  color:var(--p2);
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:3px;
+  font-family:'DM Mono',monospace;
+}
+.fc-box.final .fc-step-label{color:var(--acc)}
+.fc-step-title{
+  font-size:14px;font-weight:700;
+  color:var(--text);
+  margin-bottom:4px;
+  font-family:'Clash Display',sans-serif;
+  letter-spacing:-.2px;
+}
+.fc-step-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* The vertical connector between steps */
+.fc-connector{
+  display:flex;
+  align-items:center;
+  padding:0 0 0 15px; /* align with center of 32px circle */
+  height:28px;
+}
+.fc-line-v{
+  width:2px;
+  height:100%;
+  background:linear-gradient(180deg,rgba(59,130,246,.6),rgba(59,130,246,.2));
+  position:relative;
+  border-radius:2px;
+}
+.fc-line-v::after{
+  content:'';
+  position:absolute;
+  bottom:-5px;
+  left:50%;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-top:7px solid rgba(59,130,246,.5);
+}
+
+/* Skills section */
+.fc-skills-section{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid rgba(59,130,246,.1);
+}
+.fc-skills-label{
+  font-size:10px;font-weight:700;
+  color:var(--p2);letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:9px;font-family:'DM Mono',monospace;
+  display:flex;align-items:center;gap:6px;
+}
+.fc-skills-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.skill-pill{
+  font-size:11px;padding:4px 10px;border-radius:999px;
+  background:rgba(52,211,153,.08);
+  color:var(--acc);
+  border:1px solid rgba(52,211,153,.2);
+  font-weight:500;
+}
+
+.profile-card{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.18);border-radius:var(--r12);padding:14px 16px;margin-bottom:12px}
+.profile-card h4{font-family:'Clash Display',sans-serif;font-size:14px;font-weight:600;color:var(--acc2);margin-bottom:10px}
+.profile-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}
+.profile-row .lbl{color:var(--muted);min-width:100px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.qr-wrap{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.qr-btn{padding:7px 15px;border-radius:999px;border:1px solid var(--border);background:rgba(59,130,246,.07);color:var(--p3);font-family:'Cabinet Grotesk',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:.25s;white-space:nowrap}
+.qr-btn:hover:not(:disabled){background:rgba(59,130,246,.2);border-color:var(--p1);transform:translateY(-1px);box-shadow:0 4px 14px rgba(59,130,246,.2)}
+.qr-btn.sel{background:linear-gradient(135deg,var(--p1),#1d4ed8);color:#fff;border-color:transparent}
+.qr-btn:disabled{opacity:.45;cursor:default}
+.typing-dot{display:flex;gap:4px;padding:12px 16px;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.12);border-radius:14px;border-top-left-radius:4px;width:fit-content}
+.typing-dot span{width:6px;height:6px;border-radius:50%;background:var(--p2);animation:tdot 1.2s infinite}
+.typing-dot span:nth-child(2){animation-delay:.2s}
+.typing-dot span:nth-child(3){animation-delay:.4s}
+@keyframes tdot{0%,80%,100%{transform:scale(.7);opacity:.4}40%{transform:scale(1.1);opacity:1}}
+.chat-in-wrap{padding:12px 20px 16px;border-top:1px solid var(--border2);background:rgba(6,8,15,.9);backdrop-filter:blur(20px);flex-shrink:0}
+.chat-in-box{display:flex;align-items:flex-end;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:13px;padding:9px 12px;transition:.3s}
+.chat-in-box:focus-within{border-color:var(--p1);background:rgba(59,130,246,.05);box-shadow:0 0 0 3px rgba(59,130,246,.08)}
+.chat-in-box textarea{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-size:14.5px;resize:none;max-height:100px;min-height:22px;line-height:1.5}
+.chat-in-box textarea::placeholder{color:var(--muted)}
+.send-btn{width:32px;height:32px;border-radius:8px;border:none;background:linear-gradient(135deg,var(--p1),#1d4ed8);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s;flex-shrink:0}
+.send-btn:hover{transform:scale(1.07);box-shadow:0 4px 14px rgba(59,130,246,.4)}
+.send-btn svg{width:14px;height:14px;fill:white}
+.wc-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center}
+.wc-badge{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--p2);background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);border-radius:999px;padding:5px 14px;margin-bottom:20px}
+.wc-icon{width:78px;height:78px;border-radius:22px;background:linear-gradient(135deg,var(--p1),var(--acc));display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:20px;box-shadow:0 0 60px rgba(59,130,246,.3);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.wc-title{font-family:'Clash Display',sans-serif;font-size:28px;font-weight:700;margin-bottom:8px;letter-spacing:-.5px}
+.wc-sub{color:var(--muted);font-size:14px;max-width:360px;line-height:1.7;margin-bottom:28px}
+.wc-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin-bottom:28px}
+.wc-feat{background:rgba(59,130,246,.06);border:1px solid var(--border2);border-radius:var(--r12);padding:14px;text-align:center}
+.wc-feat .fic{font-size:22px;margin-bottom:6px}
+.wc-feat .ftitle{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px}
+.wc-feat .fdesc{font-size:11px;color:var(--muted);line-height:1.5}
+.wc-start{padding:14px 32px;border-radius:999px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--p1),#1d4ed8);color:#fff;font-family:'Clash Display',sans-serif;font-size:16px;font-weight:600;transition:all .3s;box-shadow:0 8px 30px rgba(59,130,246,.35),0 0 0 1px rgba(59,130,246,.3)}
+.wc-start:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(59,130,246,.45)}
+.explore-wrap{padding:24px;overflow-y:auto;flex:1}
+.explore-wrap::-webkit-scrollbar{width:3px}
+.explore-wrap::-webkit-scrollbar-thumb{background:var(--border)}
+.s-head{font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;margin-bottom:6px;letter-spacing:-.4px}
+.s-sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.stream-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:20px}
+.stream-card{background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:18px;padding:20px;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.stream-card::before{content:'';position:absolute;inset:0;opacity:0;transition:.3s}
+.stream-card:hover::before{opacity:1}
+.stream-card:hover{border-color:var(--border);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.sc-pcm::before{background:linear-gradient(135deg,rgba(59,130,246,.12),transparent)}
+.sc-pcb::before{background:linear-gradient(135deg,rgba(52,211,153,.1),transparent)}
+.sc-com::before{background:linear-gradient(135deg,rgba(245,158,11,.1),transparent)}
+.sc-art::before{background:linear-gradient(135deg,rgba(167,139,250,.1),transparent)}
+.sc-emoji{font-size:32px;margin-bottom:10px;position:relative}
+.sc-title{font-family:'Clash Display',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px;position:relative;letter-spacing:-.3px}
+.sc-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px;position:relative}
+.sc-count{font-size:11px;font-weight:700;color:var(--p2);position:relative;display:flex;align-items:center;gap:5px}
+.domain-sec{margin-bottom:24px}
+.dom-title{font-size:10px;font-weight:700;color:var(--p2);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:8px}
+.careers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ce-card{background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:var(--r12);padding:14px;cursor:pointer;transition:.2s}
+.ce-card:hover{border-color:var(--border);background:rgba(59,130,246,.06);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ce-emoji{font-size:24px;margin-bottom:7px}
+.ce-name{font-family:'Clash Display',sans-serif;font-size:12.5px;font-weight:700;margin-bottom:3px;line-height:1.3;letter-spacing:-.2px}
+.ce-deg{font-size:11px;color:var(--muted);margin-bottom:6px}
+.ce-pills{display:flex;flex-wrap:wrap;gap:4px}
+.ce-pill{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(59,130,246,.08);color:var(--p3);border:1px solid rgba(59,130,246,.12)}
+.ce-sal{font-size:11px;color:var(--acc);font-weight:700;margin-top:5px}
+.back-btn{display:flex;align-items:center;gap:7px;margin-bottom:16px;font-size:13px;color:var(--muted);cursor:pointer;transition:.2s;width:fit-content;padding:7px 14px;border:1px solid var(--border2);border-radius:var(--r8);background:rgba(255,255,255,.03)}
+.back-btn:hover{color:var(--text);border-color:var(--border)}
+.stream-detail{display:none}
+.stream-detail.open{display:block}
+.overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.8);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:.3s}
+.overlay.open{opacity:1;pointer-events:all}
+.ov-panel{width:700px;max-width:96vw;max-height:88vh;overflow-y:auto;background:rgba(10,14,26,.99);border:1px solid var(--border);border-radius:24px;padding:32px;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.8)}
+.ov-panel::-webkit-scrollbar{width:3px}
+.ov-panel::-webkit-scrollbar-thumb{background:var(--border)}
+.ov-close{position:absolute;top:16px;right:16px;width:28px;height:28px;border-radius:50%;border:1px solid var(--border2);background:rgba(255,255,255,.05);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;transition:.2s}
+.ov-close:hover{color:var(--text);border-color:var(--border)}
+.ov-emoji{font-size:40px;margin-bottom:12px}
+.ov-title{font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;margin-bottom:10px;letter-spacing:-.4px}
+.ov-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.ov-tag{font-size:12px;padding:4px 11px;border-radius:999px;background:rgba(59,130,246,.1);color:var(--p3);border:1px solid rgba(59,130,246,.18)}
+.ov-tag.g{background:rgba(52,211,153,.08);color:var(--acc);border-color:rgba(52,211,153,.18)}
+.ov-tag.a{background:rgba(245,158,11,.08);color:var(--acc2);border-color:rgba(245,158,11,.18)}
+.ov-sec{margin-bottom:18px}
+.ov-sec h4{font-size:10px;font-weight:700;color:var(--p2);margin-bottom:10px;letter-spacing:1.2px;text-transform:uppercase}
+.ov-chat{margin-top:18px;border-top:1px solid var(--border2);padding-top:18px}
+.ov-chat-title{font-size:11px;font-weight:700;color:var(--p2);margin-bottom:10px;letter-spacing:.8px;text-transform:uppercase}
+.ov-msgs{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.ov-msgs::-webkit-scrollbar{width:2px}
+.ov-msg{padding:9px 13px;border-radius:13px;font-size:13px;line-height:1.6;animation:fadeUp .3s}
+.ov-msg.ai{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.12);border-top-left-radius:4px}
+.ov-msg.user{background:linear-gradient(135deg,#1e40af,#1d4ed8);color:#fff;align-self:flex-end;border-top-right-radius:4px;max-width:80%}
+.ov-in-row{display:flex;gap:7px}
+.ov-in{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:var(--r8);padding:9px 13px;color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-size:13.5px;outline:none;transition:.2s}
+.ov-in:focus{border-color:var(--p1);background:rgba(59,130,246,.05)}
+.ov-in::placeholder{color:var(--muted)}
+.ov-send{padding:9px 18px;border-radius:var(--r8);border:none;background:linear-gradient(135deg,var(--p1),#1d4ed8);color:#fff;font-family:'Clash Display',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;white-space:nowrap}
+.ov-send:hover{box-shadow:0 4px 14px rgba(59,130,246,.4)}
+.recent-wrap{padding:24px;overflow-y:auto;flex:1}
+.r-list{display:flex;flex-direction:column;gap:8px}
+.r-card{background:rgba(255,255,255,.03);border:1px solid var(--border2);border-radius:var(--r16);padding:14px 16px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:12px}
+.r-card:hover{border-color:var(--border);background:rgba(59,130,246,.06);transform:translateX(3px)}
+.r-ic{width:40px;height:40px;border-radius:11px;flex-shrink:0;background:rgba(59,130,246,.15);display:flex;align-items:center;justify-content:center;font-size:18px}
+.r-title{font-size:13.5px;font-weight:600;margin-bottom:2px}
+.r-meta{font-size:11px;color:var(--muted)}
+.r-badge{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(59,130,246,.1);color:var(--p2);border:1px solid rgba(59,130,246,.18);white-space:nowrap}
+.empty-state{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-state .es-icon{font-size:44px;margin-bottom:14px}
+.empty-state h3{font-family:'Clash Display',sans-serif;font-size:18px;color:var(--text);margin-bottom:6px}
+.empty-state p{font-size:13px;line-height:1.6;max-width:280px;margin:0 auto 18px}
+#loadScreen{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s .2s}
+#loadScreen.hidden{opacity:0;pointer-events:none}
+.l-logo-big{font-family:'Clash Display',sans-serif;font-size:56px;font-weight:700;background:linear-gradient(135deg,var(--p1),var(--acc));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulse 2s ease-in-out infinite;letter-spacing:-2px}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.l-tag{color:var(--muted);font-size:14px;margin:8px 0 32px;letter-spacing:.5px}
+.l-bar-wrap{width:200px;height:2px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+.l-bar{height:100%;background:linear-gradient(90deg,var(--p1),var(--acc));animation:lbar 1.8s ease-out forwards}
+@keyframes lbar{from{width:0}to{width:100%}}
+.toast{position:fixed;bottom:20px;right:20px;z-index:300;background:rgba(10,14,26,.97);border:1px solid var(--border);border-radius:var(--r12);padding:11px 16px;font-size:13px;box-shadow:0 8px 32px rgba(0,0,0,.4);transform:translateY(20px);opacity:0;transition:.4s;display:flex;align-items:center;gap:8px}
+.toast.show{transform:translateY(0);opacity:1}
+.mob-menu{display:none;padding:7px;border-radius:var(--r8);border:1px solid var(--border2);background:transparent;color:var(--muted);cursor:pointer;font-size:16px;transition:.2s}
+@media(max-width:768px){
+  .sidebar{position:fixed;left:-280px;z-index:30;transition:.35s}
+  .sidebar.open{left:0;box-shadow:20px 0 60px rgba(0,0,0,.7)}
+  .mob-menu{display:flex;align-items:center}
+  .stream-grid,.careers-grid{grid-template-columns:1fr}
+  .wc-feats{grid-template-columns:1fr}
+}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:rgba(59,130,246,.25);border-radius:2px}
+</style>
+</head>
+<body>
+<div class="o1 orb"></div><div class="o2 orb"></div><div class="o3 orb"></div>
+<div id="loadScreen">
+  <div class="l-logo-big">FuturePath</div>
+  <div class="l-tag">✦ AI-Powered Career Guidance for India</div>
+  <div class="l-bar-wrap"><div class="l-bar"></div></div>
+</div>
+<div class="page active" id="loginPage">
+  <div class="login-wrap">
+    <div class="l-logo">
+      <div class="l-icon">🚀</div>
+      <div class="l-brand">FuturePath AI</div>
+    </div>
+    <div class="l-title">Find your path<br/>with AI clarity 🎯</div>
+    <div class="l-sub">Personalised career guidance across 100+ career paths in India — powered by AI that understands you.</div>
+    <div class="field"><label>Your Name</label><input type="text" id="loginName" placeholder="e.g. Arjun Sharma" autocomplete="off"/></div>
+    <div class="field"><label>Password</label><input type="password" id="loginPass" placeholder="Enter any password to continue"/></div>
+    <button class="btn-p" onclick="doLogin()">Begin Your Career Journey →</button>
+    <div class="l-footer">New here? <span onclick="doLogin()">Create free account</span></div>
+  </div>
+</div>
+<div id="appPage">
+  <div class="sidebar" id="sidebar">
+    <div class="sb-hd">
+      <div class="sb-icon">🚀</div>
+      <div class="sb-brand">FuturePath AI</div>
+    </div>
+    <div class="sb-nav">
+      <div class="sb-sec">Navigate</div>
+      <div class="sb-item active" id="nav-chat" onclick="switchPanel('chat',this)"><span class="ic">💬</span>AI Career Chat</div>
+      <div class="sb-item" id="nav-recent" onclick="switchPanel('recent',this)"><span class="ic">🕐</span>Recent Sessions</div>
+      <div class="sb-item" id="nav-explore" onclick="switchPanel('explore',this)"><span class="ic">🔭</span>Explore Careers</div>
+      <div class="sb-div"></div>
+      <div class="sb-sec">History</div>
+      <div class="sb-hist" id="sbHist"></div>
+    </div>
+    <div class="sb-foot">
+      <div class="sb-user">
+        <div class="sb-ava" id="sbAva">?</div>
+        <div><div class="sb-un" id="sbUn">Student</div><div class="sb-ur">FuturePath Member</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="topbar">
+      <button class="mob-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div class="tb-title" id="tbTitle">💬 AI Career Chat</div>
+      <div style="display:flex;gap:7px">
+        <button class="tb-btn" onclick="newChat()">＋ New Chat</button>
+        <button class="tb-btn danger" onclick="doLogout()">← Logout</button>
+      </div>
+    </div>
+    <div class="panel active" id="panel-chat">
+      <div id="chatWelcome" class="wc-center">
+        <div class="wc-badge">✦ AI-POWERED CAREER COUNSELLOR</div>
+        <div class="wc-icon">🧭</div>
+        <div class="wc-title">Your Career Guide<br/>is Ready</div>
+        <div class="wc-sub">Answer a few smart questions and get personalised career paths, full roadmaps, and expert insights — powered by Claude AI.</div>
+        <div class="wc-feats">
+          <div class="wc-feat"><div class="fic">🤖</div><div class="ftitle">AI-Driven</div><div class="fdesc">Real AI counsellor, not just rules</div></div>
+          <div class="wc-feat"><div class="fic">🗺️</div><div class="ftitle">Roadmaps</div><div class="fdesc">Step-by-step visual flowcharts</div></div>
+          <div class="wc-feat"><div class="fic">🇮🇳</div><div class="ftitle">India-Focused</div><div class="fdesc">JEE, NEET, UPSC & more</div></div>
+        </div>
+        <button class="wc-start" onclick="startChat()">Start Career Journey →</button>
+      </div>
+      <div id="chatArea" style="display:none;flex:1;flex-direction:column;overflow:hidden">
+        <div class="chat-msgs" id="chatMsgs"></div>
+      </div>
+      <div class="chat-in-wrap" id="chatInWrap" style="display:none">
+        <div class="chat-in-box">
+          <textarea id="chatIn" placeholder="Type your reply or tap a button above…" rows="1"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+          <button class="send-btn" onclick="sendMsg()"><svg viewBox="0 0 24 24"><path d="M2 21L23 12 2 3 2 10l15 2-15 2z"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="panel-recent">
+      <div class="recent-wrap">
+        <div class="s-head">Recent Activity</div>
+        <div class="s-sub">Your saved career guidance sessions</div>
+        <div id="recentList"></div>
+      </div>
+    </div>
+    <div class="panel" id="panel-explore">
+      <div class="explore-wrap" id="exploreWrap">
+        <div class="s-head">Explore 100+ Careers</div>
+        <div class="s-sub">Discover careers across all major streams in India</div>
+        <div class="stream-grid" id="streamGrid"></div>
+        <div class="stream-detail" id="streamDetail">
+          <div class="back-btn" onclick="closeSD()">← Back to Streams</div>
+          <div class="s-head" id="sdTitle"></div>
+          <div class="s-sub" id="sdSub" style="margin-bottom:18px"></div>
+          <div id="ceGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeOverlay()">
+  <div class="ov-panel">
+    <div class="ov-close" onclick="closeOverlay()">✕</div>
+    <div id="ovBody"></div>
+    <div class="ov-chat">
+      <div class="ov-chat-title">💬 Ask Anything About This Career</div>
+      <div class="ov-msgs" id="ovMsgs"></div>
+      <div class="ov-in-row">
+        <input class="ov-in" id="ovIn" placeholder="e.g. Top colleges? Salary after 5 years? Daily work life?"
+          onkeydown="if(event.key==='Enter')sendOvQ()"/>
+        <button class="ov-send" onclick="sendOvQ()">Ask →</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"><span id="toastIc">✅</span><span id="toastMsg"></span></div>
+
+<script>
+const DB = {
+  PCM:{
+    "Computer Science":[
+      {e:"💻",n:"Software Engineer",d:"B.Tech CSE",x:"JEE Mains",s:"₹5–35L",lv:"Medium"},
+      {e:"🎨",n:"Frontend Developer",d:"B.Tech/Bootcamp",x:"None",s:"₹4–22L",lv:"Easy"},
+      {e:"⚙️",n:"Backend Developer",d:"B.Tech CSE",x:"JEE",s:"₹5–28L",lv:"Medium"},
+      {e:"🌐",n:"Full Stack Developer",d:"B.Tech CSE",x:"JEE",s:"₹6–32L",lv:"Medium"},
+      {e:"🤖",n:"AI / ML Engineer",d:"B.Tech AI/CSE",x:"JEE + GATE",s:"₹8–45L",lv:"Hard"},
+      {e:"📊",n:"Data Scientist",d:"B.Tech / BSc Maths",x:"JEE / CUET",s:"₹7–35L",lv:"Hard"},
+      {e:"🔐",n:"Cybersecurity Analyst",d:"B.Tech CSE",x:"CEH / CISSP",s:"₹6–28L",lv:"Medium"},
+      {e:"☁️",n:"Cloud Engineer",d:"B.Tech CSE/IT",x:"AWS / Azure Cert",s:"₹7–32L",lv:"Medium"},
+      {e:"⚡",n:"DevOps Engineer",d:"B.Tech CSE",x:"Certifications",s:"₹8–35L",lv:"Hard"},
+      {e:"🎮",n:"Game Developer",d:"B.Tech CSE / BCA",x:"None",s:"₹4–20L",lv:"Medium"},
+      {e:"🔗",n:"Blockchain Developer",d:"B.Tech CSE",x:"None",s:"₹8–40L",lv:"Hard"},
+      {e:"🧪",n:"QA / Test Engineer",d:"B.Tech CSE",x:"ISTQB",s:"₹4–18L",lv:"Easy"},
+      {e:"📱",n:"Mobile App Developer",d:"B.Tech CSE",x:"None",s:"₹5–25L",lv:"Medium"},
+    ],
+    "AI / Data Science":[
+      {e:"🧠",n:"ML Research Scientist",d:"B.Tech + MTech/MS",x:"GATE / GRE",s:"₹12–60L",lv:"Very Hard"},
+      {e:"🔢",n:"Data Analyst",d:"B.Tech / BSc Maths",x:"CUET",s:"₹4–18L",lv:"Medium"},
+      {e:"📈",n:"Business Intelligence Analyst",d:"BCA / B.Tech",x:"Certifications",s:"₹5–20L",lv:"Medium"},
+      {e:"🤖",n:"NLP Engineer",d:"B.Tech AI",x:"JEE / GATE",s:"₹10–45L",lv:"Hard"},
+      {e:"👁️",n:"Computer Vision Engineer",d:"B.Tech CSE/AI",x:"JEE / GATE",s:"₹10–50L",lv:"Very Hard"},
+      {e:"📐",n:"Data Engineer",d:"B.Tech CSE",x:"JEE",s:"₹8–30L",lv:"Hard"},
+    ],
+    "Electronics / ECE":[
+      {e:"📡",n:"Electronics Engineer",d:"B.Tech ECE",x:"JEE",s:"₹4–16L",lv:"Medium"},
+      {e:"🔬",n:"VLSI Design Engineer",d:"B.Tech ECE",x:"JEE + GATE",s:"₹8–35L",lv:"Hard"},
+      {e:"🖥️",n:"Embedded Systems Engineer",d:"B.Tech ECE/EEE",x:"JEE",s:"₹5–20L",lv:"Medium"},
+      {e:"📶",n:"Telecom Engineer",d:"B.Tech ECE",x:"JEE + GATE",s:"₹5–18L",lv:"Medium"},
+      {e:"🛰️",n:"Satellite Engineer (ISRO/DRDO)",d:"B.Tech ECE/EEE",x:"GATE + Interview",s:"₹6–20L",lv:"Very Hard"},
+    ],
+    "Mechanical":[
+      {e:"⚙️",n:"Mechanical Engineer",d:"B.Tech Mech",x:"JEE",s:"₹4–14L",lv:"Medium"},
+      {e:"🚗",n:"Automobile Engineer",d:"B.Tech Mech/Auto",x:"JEE",s:"₹5–18L",lv:"Medium"},
+      {e:"🦾",n:"Robotics Engineer",d:"B.Tech Mech/ECE",x:"JEE",s:"₹7–25L",lv:"Hard"},
+      {e:"✈️",n:"Aerospace Engineer",d:"B.Tech Aerospace",x:"JEE (IIT)",s:"₹7–25L",lv:"Hard"},
+      {e:"🏭",n:"Manufacturing Engineer",d:"B.Tech Mech/Prod",x:"JEE",s:"₹4–14L",lv:"Medium"},
+      {e:"🌊",n:"Naval Architect",d:"B.Tech Naval Arch.",x:"JEE",s:"₹6–20L",lv:"Hard"},
+    ],
+    "Civil & Construction":[
+      {e:"🏗️",n:"Civil Engineer (Private)",d:"B.Tech Civil",x:"JEE",s:"₹3–12L",lv:"Medium"},
+      {e:"🏛️",n:"Government Civil Engineer",d:"B.Tech Civil",x:"SSC JE / PSC",s:"₹6–16L",lv:"Medium"},
+      {e:"🎖️",n:"IES / ESE Officer",d:"B.Tech Civil",x:"UPSC IES",s:"₹9–22L",lv:"Very Hard"},
+      {e:"🌆",n:"Urban Planner",d:"B.Tech Civil + M.Plan",x:"JEE + GATE",s:"₹6–18L",lv:"Hard"},
+      {e:"🌿",n:"Environmental Engineer",d:"B.Tech Civil/Env.",x:"JEE + GATE",s:"₹5–16L",lv:"Medium"},
+    ],
+    "Electrical":[
+      {e:"⚡",n:"Electrical Engineer (PSU)",d:"B.Tech EEE",x:"GATE",s:"₹8–22L",lv:"Hard"},
+      {e:"🔌",n:"SSC JE Electrical",d:"Diploma / B.Tech",x:"SSC JE",s:"₹6–14L",lv:"Medium"},
+      {e:"🔋",n:"Power Systems Engineer",d:"B.Tech EEE",x:"GATE",s:"₹7–20L",lv:"Hard"},
+      {e:"🌞",n:"Renewable Energy Engineer",d:"B.Tech EEE/Energy",x:"GATE",s:"₹6–18L",lv:"Medium"},
+    ],
+    "Defence & Space":[
+      {e:"🛡️",n:"Indian Army Officer (TES)",d:"B.Tech",x:"JEE + SSB",s:"₹8–20L + perks",lv:"Very Hard"},
+      {e:"🚀",n:"ISRO Scientist",d:"B.Tech + GATE",x:"ICRB + GATE",s:"₹7–20L",lv:"Very Hard"},
+      {e:"✈️",n:"Air Force Pilot (AFCAT)",d:"Any B.Tech / BSc",x:"AFCAT + SSB",s:"₹10–25L + perks",lv:"Very Hard"},
+    ]
+  },
+  PCB:{
+    "Medical (MBBS)":[
+      {e:"🩺",n:"MBBS Doctor",d:"MBBS (5.5 yrs)",x:"NEET UG",s:"₹6–50L",lv:"Very Hard"},
+      {e:"❤️",n:"Cardiologist",d:"MBBS + MD Cardiology",x:"NEET UG + PG",s:"₹25–70L",lv:"Very Hard"},
+      {e:"🧠",n:"Neurologist",d:"MBBS + DM Neurology",x:"NEET UG + PG",s:"₹22–70L",lv:"Very Hard"},
+      {e:"🌿",n:"Dermatologist",d:"MBBS + MD Derma",x:"NEET UG + PG",s:"₹15–40L",lv:"Very Hard"},
+      {e:"🦴",n:"Orthopedic Surgeon",d:"MBBS + MS Ortho",x:"NEET UG + PG",s:"₹18–55L",lv:"Very Hard"},
+      {e:"👶",n:"Pediatrician",d:"MBBS + MD Pediatrics",x:"NEET UG + PG",s:"₹12–35L",lv:"Very Hard"},
+      {e:"👁️",n:"Ophthalmologist",d:"MBBS + MS Ophtha",x:"NEET UG + PG",s:"₹14–40L",lv:"Very Hard"},
+      {e:"🦷",n:"Dentist (BDS)",d:"BDS (5 yrs)",x:"NEET UG",s:"₹5–25L",lv:"Hard"},
+    ],
+    "Allied Health":[
+      {e:"🏃",n:"Physiotherapist",d:"BPT (4.5 yrs)",x:"State / NEET",s:"₹3–14L",lv:"Medium"},
+      {e:"💊",n:"BSc Nurse / Staff Nurse",d:"BSc Nursing",x:"NEET / State CET",s:"₹3–12L",lv:"Medium"},
+      {e:"🔬",n:"Radiologist Technician",d:"BSc Radiology",x:"State CET",s:"₹3–10L",lv:"Medium"},
+      {e:"🩸",n:"Lab Technician / MLT",d:"BSc MLT",x:"State CET",s:"₹3–9L",lv:"Easy"},
+      {e:"🦯",n:"Occupational Therapist",d:"BOT (4.5 yrs)",x:"State CET",s:"₹3–12L",lv:"Medium"},
+      {e:"🎤",n:"Speech Language Pathologist",d:"BASLP",x:"NEET / State",s:"₹3–10L",lv:"Medium"},
+    ],
+    "Pharmacy":[
+      {e:"💊",n:"Pharmacist (B.Pharm)",d:"B.Pharm (4 yrs)",x:"State CET",s:"₹3–10L",lv:"Medium"},
+      {e:"🧪",n:"Clinical Pharmacist",d:"B.Pharm + M.Pharm",x:"GPAT",s:"₹6–18L",lv:"Hard"},
+      {e:"🏭",n:"Pharma QC Analyst",d:"B.Pharm / M.Pharm",x:"GPAT",s:"₹5–15L",lv:"Medium"},
+      {e:"📋",n:"Drug Regulatory Affairs",d:"M.Pharm / Pharma",x:"GPAT",s:"₹6–20L",lv:"Hard"},
+    ],
+    "Biotech & Research":[
+      {e:"🔬",n:"Biotech Researcher",d:"BSc/MSc Biotechnology",x:"CUET / JAM",s:"₹4–18L",lv:"Hard"},
+      {e:"🧬",n:"Genetic Scientist",d:"MSc Genetics",x:"CUET / JAM",s:"₹7–25L",lv:"Hard"},
+      {e:"🦠",n:"Microbiologist",d:"BSc/MSc Microbiology",x:"CUET",s:"₹4–14L",lv:"Hard"},
+      {e:"🌾",n:"Agricultural Scientist",d:"BSc / MSc Agriculture",x:"ICAR AIEEA",s:"₹4–15L",lv:"Hard"},
+      {e:"🐾",n:"Veterinary Doctor",d:"BVSc (5 yrs)",x:"NEET / State CET",s:"₹4–16L",lv:"Hard"},
+      {e:"🏥",n:"Public Health Officer",d:"MBBS / MPH",x:"NEET / UPSC",s:"₹6–20L",lv:"Hard"},
+    ],
+    "Nutrition & Food":[
+      {e:"🥗",n:"Dietitian / Nutritionist",d:"BSc Nutrition / Dietetics",x:"State CET",s:"₹3–12L",lv:"Medium"},
+      {e:"🍽️",n:"Food Technologist",d:"BSc / BTech Food Tech",x:"JEE / State",s:"₹4–16L",lv:"Medium"},
+    ]
+  },
+  Commerce:{
+    "Finance & Accounting":[
+      {e:"📋",n:"Chartered Accountant (CA)",d:"CA (ICAI)",x:"CA Foundation–Final",s:"₹7–30L",lv:"Very Hard"},
+      {e:"🧮",n:"Cost Accountant (CMA)",d:"CMA (ICMAI)",x:"CMA Exams",s:"₹5–20L",lv:"Hard"},
+      {e:"📜",n:"Company Secretary (CS)",d:"CS (ICSI)",x:"CS Foundation–Final",s:"₹5–22L",lv:"Hard"},
+      {e:"📊",n:"Financial Analyst",d:"BBA/BCom + CFA",x:"CFA Level 1",s:"₹5–20L",lv:"Medium"},
+      {e:"🎲",n:"Actuary",d:"BSc Actuarial Science",x:"IAI Exams",s:"₹9–35L",lv:"Very Hard"},
+      {e:"🏦",n:"Banker (Private Sector)",d:"BCom / BBA + MBA",x:"Bank PO / IBPS",s:"₹4–16L",lv:"Medium"},
+      {e:"🏛️",n:"Bank PO (Government)",d:"Any Graduate",x:"IBPS PO / SBI PO",s:"₹5–14L",lv:"Hard"},
+    ],
+    "Investment & Markets":[
+      {e:"💹",n:"Investment Banker",d:"BCom + MBA / CFA",x:"CAT + CFA",s:"₹12–40L",lv:"Hard"},
+      {e:"📉",n:"Stock Broker / Trader",d:"BCom/BBA",x:"NISM Series V",s:"₹4–18L",lv:"Medium"},
+      {e:"💼",n:"Portfolio Manager",d:"MBA Finance + CFA",x:"NISM + CFA",s:"₹12–45L",lv:"Hard"},
+      {e:"⚡",n:"Options / Derivatives Trader",d:"Any (self-learn)",x:"NISM",s:"₹5–35L",lv:"Hard"},
+      {e:"🔍",n:"Equity Research Analyst",d:"BCom + CFA / MBA",x:"CFA Level 1",s:"₹8–28L",lv:"Hard"},
+      {e:"💡",n:"Venture Capital Analyst",d:"MBA Finance",x:"CAT / GMAT",s:"₹10–35L",lv:"Hard"},
+    ],
+    "Business & Management":[
+      {e:"👔",n:"MBA Manager (General Mgmt)",d:"BBA + MBA",x:"CAT",s:"₹8–40L",lv:"Hard"},
+      {e:"📊",n:"Business Analyst",d:"BBA / MBA",x:"CAT / XAT",s:"₹6–22L",lv:"Medium"},
+      {e:"🚀",n:"Entrepreneur / Startup Founder",d:"Any (MBA helps)",x:"None",s:"Unlimited",lv:"Hard"},
+      {e:"📣",n:"Marketing Manager",d:"MBA Marketing",x:"CAT",s:"₹6–25L",lv:"Medium"},
+      {e:"🤝",n:"HR Manager",d:"MBA HR",x:"CAT / MAT",s:"₹5–20L",lv:"Medium"},
+      {e:"🏢",n:"Operations Manager",d:"MBA Operations",x:"CAT",s:"₹7–28L",lv:"Hard"},
+      {e:"📦",n:"Supply Chain Manager",d:"MBA / BTech + MBA",x:"CAT / GMAT",s:"₹7–25L",lv:"Hard"},
+    ],
+    "E-commerce & Digital":[
+      {e:"🛒",n:"E-commerce Manager",d:"BBA / MBA",x:"None",s:"₹5–22L",lv:"Medium"},
+      {e:"📱",n:"Digital Marketing Manager",d:"BBA / BCom + Certs",x:"Google / Meta Certs",s:"₹4–20L",lv:"Medium"},
+      {e:"💻",n:"Fintech Analyst",d:"BCom + BCA / MBA",x:"Certifications",s:"₹7–28L",lv:"Hard"},
+    ],
+    "Government & Services":[
+      {e:"🎖️",n:"IAS / IPS / IFS Officer",d:"Any Graduate",x:"UPSC CSE",s:"₹9–22L + perks",lv:"Very Hard"},
+      {e:"🏛️",n:"SSC CGL Officer",d:"Any Graduate",x:"SSC CGL",s:"₹5–16L",lv:"Hard"},
+      {e:"🏦",n:"RBI Grade B Officer",d:"Any Graduate",x:"RBI Grade B Exam",s:"₹10–22L",lv:"Very Hard"},
+    ]
+  },
+  Arts:{
+    "Design & Creative":[
+      {e:"🎨",n:"UI / UX Designer",d:"B.Des / BTech",x:"UCEED / JEE",s:"₹6–25L",lv:"Medium"},
+      {e:"👗",n:"Fashion Designer",d:"B.Des Fashion",x:"NIFT / NID",s:"₹4–18L",lv:"Medium"},
+      {e:"🖌️",n:"Product / Industrial Designer",d:"B.Des / BFA",x:"NID / UCEED",s:"₹5–22L",lv:"Medium"},
+      {e:"✏️",n:"Graphic Designer",d:"B.Des / BFA",x:"NID / NIFT",s:"₹3–16L",lv:"Medium"},
+      {e:"🏠",n:"Interior Designer",d:"B.Des Interior",x:"CEED / NID",s:"₹4–18L",lv:"Medium"},
+      {e:"🎬",n:"Motion Graphics Designer",d:"BFA / B.Des",x:"Portfolio",s:"₹4–20L",lv:"Medium"},
+      {e:"🌐",n:"Web / Visual Designer",d:"BFA / B.Des",x:"None",s:"₹4–18L",lv:"Medium"},
+    ],
+    "Media & Journalism":[
+      {e:"📰",n:"Journalist / Reporter",d:"BA Journalism",x:"CUET / JMI Entrance",s:"₹3–15L",lv:"Medium"},
+      {e:"🎥",n:"Content Creator / YouTuber",d:"Any",x:"None",s:"₹3–25L",lv:"Medium"},
+      {e:"📱",n:"Digital Marketer",d:"BBA / BCom + Certs",x:"Google Certs",s:"₹4–20L",lv:"Medium"},
+      {e:"🎙️",n:"Radio / Podcast Host",d:"BA Mass Comm",x:"State Entrance",s:"₹3–12L",lv:"Medium"},
+      {e:"📸",n:"Photographer / Videographer",d:"BFA / Diploma",x:"Portfolio",s:"₹3–18L",lv:"Medium"},
+      {e:"✍️",n:"Content Writer / Copywriter",d:"BA English / Journalism",x:"None",s:"₹3–16L",lv:"Easy"},
+      {e:"📺",n:"Film / TV Producer",d:"BA Mass Comm + Course",x:"FTII / SRFTI",s:"₹5–30L",lv:"Hard"},
+    ],
+    "Psychology & Social":[
+      {e:"🧠",n:"Clinical Psychologist",d:"BA/BSc + MA Psychology",x:"CUET + RCI",s:"₹4–18L",lv:"Hard"},
+      {e:"💬",n:"School Counselor",d:"MA Psych + B.Ed",x:"CUET",s:"₹3–9L",lv:"Medium"},
+      {e:"🤝",n:"HR Psychologist",d:"MA Psych + MBA HR",x:"CAT / State",s:"₹5–20L",lv:"Medium"},
+      {e:"👨‍👩‍👧",n:"Social Worker",d:"BSW / MSW",x:"CUET",s:"₹3–10L",lv:"Easy"},
+    ],
+    "Law":[
+      {e:"⚖️",n:"Lawyer / Advocate",d:"BA LLB (5 yrs)",x:"CLAT",s:"₹5–30L",lv:"Hard"},
+      {e:"🏢",n:"Corporate Lawyer",d:"LLB + LLM",x:"CLAT / AILET",s:"₹12–50L",lv:"Hard"},
+      {e:"🧩",n:"Legal Consultant / Compliance",d:"LLB + MBA",x:"CLAT",s:"₹8–30L",lv:"Hard"},
+      {e:"⚖️",n:"Judge / Civil Judge",d:"LLB + PCS(J)",x:"HJS / State PCS(J)",s:"₹8–20L",lv:"Very Hard"},
+    ],
+    "Government & Civil Services":[
+      {e:"🎖️",n:"IAS / IPS / IFS Officer",d:"Any Graduate",x:"UPSC CSE",s:"₹9–22L + perks",lv:"Very Hard"},
+      {e:"🏛️",n:"SSC CGL Officer",d:"Any Graduate",x:"SSC CGL",s:"₹5–16L",lv:"Hard"},
+      {e:"📜",n:"State PSC Officer",d:"Any Graduate",x:"State PSC",s:"₹5–13L",lv:"Hard"},
+      {e:"👮",n:"Police Officer (DSP via UPSC)",d:"Any Graduate",x:"UPSC CSE",s:"₹9–22L",lv:"Very Hard"},
+    ],
+    "Education & Teaching":[
+      {e:"🎓",n:"College Professor",d:"MA/MSc + PhD/NET",x:"UGC NET",s:"₹5–20L",lv:"Hard"},
+      {e:"📚",n:"School Teacher (Govt)",d:"B.Ed + Bachelor's",x:"CTET / TET",s:"₹4–12L",lv:"Medium"},
+      {e:"💻",n:"Online Educator / EdTech",d:"Any + Domain Expertise",x:"None",s:"₹4–22L",lv:"Medium"},
+      {e:"🏫",n:"Educational Entrepreneur",d:"Any + B.Ed",x:"None",s:"₹5–30L",lv:"Hard"},
+    ],
+    "Performing Arts & Sports":[
+      {e:"🎭",n:"Actor / Theatre Artist",d:"BA Drama / NSD",x:"NSD / FTII",s:"₹3–50L+",lv:"Hard"},
+      {e:"⚽",n:"Professional Athlete",d:"Physical Education",x:"Selection Trials",s:"₹3–50L+",lv:"Very Hard"},
+      {e:"🎵",n:"Music Producer / Composer",d:"BA Music / Self-taught",x:"Conservatory Entrance",s:"₹3–25L",lv:"Hard"},
+    ]
+  }
+};
+
+const RMAPS = {
+  "Software Engineer":{steps:[
+    {n:"10th Class",d:"Build strong Maths base. Score 80%+"},
+    {n:"11th–12th PCM",d:"Study Maths, Physics, Chemistry. Start competitive coding"},
+    {n:"JEE Mains Exam",d:"Target NIT/IIIT/State engineering. Score 75%+ile"},
+    {n:"B.Tech CSE (4 Years)",d:"Master DSA, OOP, DBMS, OS, Networks. Build projects"},
+    {n:"Internships",d:"Crack summer internships in Year 2–3. Build GitHub profile"},
+    {n:"🎯 Software Engineer",d:"Placement via campus or FAANG/product company off-campus. ₹5–35L"}
+  ],skills:["Python / Java / C++","DSA & Algorithms","Git & GitHub","SQL / NoSQL","System Design","Communication","Problem Solving"]},
+  "AI / ML Engineer":{steps:[
+    {n:"10th Class",d:"Excel in Maths. Score 85%+"},
+    {n:"11th–12th PCM",d:"Maths & Physics excellence. Start learning Python"},
+    {n:"JEE + BTech Admission",d:"Target IIT/NIT for B.Tech AI or CSE"},
+    {n:"B.Tech AI/CSE (4 Years)",d:"ML, Deep Learning, NLP, Computer Vision, Statistics"},
+    {n:"Research & Kaggle",d:"Publish papers, win Kaggle competitions, open source"},
+    {n:"🎯 AI/ML Engineer",d:"Join AI startup, MNC R&D lab, or research org. ₹8–45L"}
+  ],skills:["Python","TensorFlow / PyTorch","Statistics & Probability","ML Algorithms","Data Processing","Research & Writing"]},
+  "MBBS Doctor":{steps:[
+    {n:"10th Class",d:"Focus hard on Science & Biology. Score 90%+"},
+    {n:"11th–12th PCB",d:"Physics, Chemistry, Biology intensive. NEET 3-year prep"},
+    {n:"NEET UG Prep",d:"Target 600+ score. Use NCERT + reference books + coaching"},
+    {n:"MBBS (5.5 Years)",d:"Medical college with 1-year mandatory internship across departments"},
+    {n:"MD/MS Specialization",d:"NEET PG for 3-year specialization (optional but recommended)"},
+    {n:"🎯 MBBS Doctor",d:"Government hospital, private practice, or corporate hospital. ₹6–50L"}
+  ],skills:["Biology & Chemistry","Anatomy & Physiology","Clinical Skills","Patient Communication","Medical Diagnosis","Mental Resilience"]},
+  "Chartered Accountant (CA)":{steps:[
+    {n:"10th Class",d:"Strong Maths & Accounts base. Score 75%+"},
+    {n:"11th–12th Commerce",d:"Excel in Accounts, Economics, Business Studies"},
+    {n:"CA Foundation",d:"Register with ICAI. Clear Foundation after 12th"},
+    {n:"CA Intermediate",d:"Two groups over 2 years + 3-year articleship starts"},
+    {n:"CA Final",d:"Both Groups. 4.5-year journey total — India's hardest professional exam"},
+    {n:"🎯 Chartered Accountant",d:"Big 4 firm, industry CFO track, or independent practice. ₹7–30L"}
+  ],skills:["Financial Accounting","Income Tax & GST","Audit & Assurance","Financial Reporting","MS Excel / Tally","Analytical Thinking"]},
+  "IAS / IPS / IFS Officer":{steps:[
+    {n:"10th–12th",d:"Any stream. Start reading The Hindu daily from Class 9"},
+    {n:"Bachelor's Degree",d:"Finish any graduation. History/Sociology/Geography popular"},
+    {n:"UPSC Prelims",d:"GS Paper I + CSAT. Two attempts in a year minimum. Age 21+"},
+    {n:"UPSC Mains",d:"9 papers, 1750 marks, 5-day exam over a week"},
+    {n:"Personality Interview",d:"275 marks board interview at UPSC, Delhi"},
+    {n:"🎯 IAS / IPS / IFS Officer",d:"Training at LBSNAA/NPA, district posting. ₹9–22L + perks"}
+  ],skills:["General Knowledge","Current Affairs","Essay & Answer Writing","Critical Thinking","Ethics & Integrity","Leadership & Decision Making"]},
+  "UI / UX Designer":{steps:[
+    {n:"10th–12th",d:"Arts or any stream. Practice drawing, photography, visual thinking"},
+    {n:"Design Entrance",d:"Prepare for UCEED (IITs) or NID / NIFT entrance exams"},
+    {n:"B.Des Degree (4 Years)",d:"Interaction Design, User Research, Prototyping, Typography"},
+    {n:"Portfolio Building",d:"Real projects, freelance work, Behance and Dribbble profile"},
+    {n:"Internship",d:"Intern at product companies, agencies, startups"},
+    {n:"🎯 UI/UX Designer",d:"Product company, design studio, agency, or freelancing. ₹6–25L"}
+  ],skills:["Figma / Adobe XD","User Research","Prototyping","Typography","Color Theory","HTML/CSS basics"]},
+  "Investment Banker":{steps:[
+    {n:"10th–12th Commerce",d:"Maths focus. Score 85%+. Understand basic finance concepts"},
+    {n:"BCom / BBA / BA",d:"Top college. CFA Level 1 during graduation for edge"},
+    {n:"CAT / GMAT / CFA",d:"Target top IIM (CAT) or foreign MBA (GMAT). CFA highly valued"},
+    {n:"MBA Finance",d:"Specialize in Finance. Summer internship at bank/PE is critical"},
+    {n:"Entry Level Analyst",d:"Analyst role at investment bank, 80–100 hour weeks"},
+    {n:"🎯 Investment Banker",d:"Associate → VP → MD track. ₹12–40L+ at bulge bracket banks"}
+  ],skills:["Financial Modelling","Valuation (DCF, Comps)","Excel & PowerPoint","Capital Markets","Business Communication","Networking"]},
+  "Lawyer":{steps:[
+    {n:"10th–12th",d:"Any stream works. Strong English and GK recommended"},
+    {n:"CLAT Preparation",d:"1–2 years of CLAT prep for NLU admission"},
+    {n:"BA LLB (5 Years)",d:"Integrated law degree at NLU or private law school"},
+    {n:"Internships",d:"Chamber internships, district court, High Court, law firms"},
+    {n:"Enrolment & Practice",d:"Enroll with State Bar Council. Junior advocate experience"},
+    {n:"🎯 Lawyer / Advocate",d:"Litigation, corporate law, legal consulting. ₹5–30L+"}
+  ],skills:["Legal Research","Drafting & Pleading","Courtroom Advocacy","Critical Analysis","Negotiation","English Communication"]}
+};
+
+// ═══════════════════════════════════════════════
+// FLOWCHART BUILDER — FIXED
+// ═══════════════════════════════════════════════
+function buildFlowchart(careerName, rm) {
+  const steps = rm.steps;
+  const skills = rm.skills;
+  const isFinal = (i) => i === steps.length - 1;
+
+  let stepsHTML = '';
+  steps.forEach((s, i) => {
+    const finalClass = isFinal(i) ? ' final' : '';
+    stepsHTML += `
+      <div class="fc-row">
+        <div class="fc-box${finalClass}">
+          <div class="fc-num">${isFinal(i) ? '🎯' : (i + 1)}</div>
+          <div class="fc-content">
+            <div class="fc-step-label">${isFinal(i) ? 'GOAL' : 'STEP ' + (i + 1)}</div>
+            <div class="fc-step-title">${s.n}</div>
+            <div class="fc-step-desc">${s.d}</div>
+          </div>
+        </div>
+        ${!isFinal(i) ? `<div class="fc-connector"><div class="fc-line-v"></div></div>` : ''}
+      </div>`;
+  });
+
+  const skillsHTML = skills.map(sk => `<span class="skill-pill">✓ ${sk}</span>`).join('');
+
+  return `
+    <div class="roadmap-container">
+      <div class="flowchart-title">📈 Complete Roadmap — ${careerName}</div>
+      <div class="fc-wrap">${stepsHTML}</div>
+      <div class="fc-skills-section">
+        <div class="fc-skills-label">⚡ KEY SKILLS TO BUILD</div>
+        <div class="fc-skills-wrap">${skillsHTML}</div>
+      </div>
+    </div>`;
+}
+
+function buildSimpleRoadmap(career) {
+  return `
+    <div class="roadmap-container inline">
+      <div class="flowchart-title">📈 Career Roadmap — ${career.n}</div>
+      <div class="fc-wrap">
+        <div class="fc-row">
+          <div class="fc-box">
+            <div class="fc-num">1</div>
+            <div class="fc-content">
+              <div class="fc-step-label">STEP 1</div>
+              <div class="fc-step-title">Build Academic Foundation</div>
+              <div class="fc-step-desc">Excel in your current studies and prepare for ${career.x !== 'None' ? career.x + ' entrance exam' : 'relevant qualifications'}</div>
+            </div>
+          </div>
+          <div class="fc-connector"><div class="fc-line-v"></div></div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-box">
+            <div class="fc-num">2</div>
+            <div class="fc-content">
+              <div class="fc-step-label">STEP 2</div>
+              <div class="fc-step-title">Complete ${career.d}</div>
+              <div class="fc-step-desc">Pursue your degree/qualification and build practical skills through projects and internships</div>
+            </div>
+          </div>
+          <div class="fc-connector"><div class="fc-line-v"></div></div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-box">
+            <div class="fc-num">3</div>
+            <div class="fc-content">
+              <div class="fc-step-label">STEP 3</div>
+              <div class="fc-step-title">Gain Experience</div>
+              <div class="fc-step-desc">Internships, certifications, and networking to build your professional profile</div>
+            </div>
+          </div>
+          <div class="fc-connector"><div class="fc-line-v"></div></div>
+        </div>
+        <div class="fc-row">
+          <div class="fc-box final">
+            <div class="fc-num">🎯</div>
+            <div class="fc-content">
+              <div class="fc-step-label">GOAL</div>
+              <div class="fc-step-title">🎯 ${career.n}</div>
+              <div class="fc-step-desc">Land your role and grow your career. Salary: ${career.s}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// STATE
+let user='', sessions=[], chatStep=0, answers={}, activeCareer=null, ovHistory=[];
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('loadScreen').classList.add('hidden'),1900);
+  buildExplore();
+});
+
+function doLogin(){
+  const nm=document.getElementById('loginName').value.trim();
+  const pw=document.getElementById('loginPass').value.trim();
+  if(!nm){toast('Please enter your name','⚠️');return;}
+  if(!pw){toast('Enter any password','⚠️');return;}
+  user=nm;
+  const ini=nm.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('sbAva').textContent=ini;
+  document.getElementById('sbUn').textContent=nm;
+  document.getElementById('loginPage').classList.remove('active');
+  setTimeout(()=>{document.getElementById('appPage').classList.add('active');sessions=[];renderRecent();},400);
+}
+function doLogout(){
+  document.getElementById('appPage').classList.remove('active');
+  setTimeout(()=>{document.getElementById('loginPage').classList.add('active');resetChat();},400);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&document.getElementById('loginPage').classList.contains('active'))doLogin();
+});
+
+function switchPanel(nm,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('panel-'+nm).classList.add('active');
+  if(el)el.classList.add('active');
+  const t={chat:'💬 AI Career Chat',recent:'🕐 Recent Sessions',explore:'🔭 Explore Careers'};
+  document.getElementById('tbTitle').textContent=t[nm]||nm;
+  if(nm==='recent')renderRecent();
+  if(window.innerWidth<=768)document.getElementById('sidebar').classList.remove('open');
+}
+
+function saveSession(title,stream,careers){
+  sessions.unshift({id:Date.now(),title,stream,careers,date:new Date().toLocaleDateString('en-IN')});
+  renderSbHist();
+}
+function renderSbHist(){
+  const el=document.getElementById('sbHist');el.innerHTML='';
+  sessions.slice(0,5).forEach(s=>{
+    const em={PCM:'🔧',PCB:'🩺',Commerce:'💼',Arts:'🎨'}[s.stream]||'📌';
+    const d=document.createElement('div');d.className='sb-item';d.style.fontSize='12px';
+    d.innerHTML=`<span class="ic">${em}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">${s.title}</span>`;
+    el.appendChild(d);
+  });
+}
+function renderRecent(){
+  const el=document.getElementById('recentList');
+  if(!sessions.length){
+    el.innerHTML=`<div class="empty-state"><div class="es-icon">📭</div><h3>No sessions yet</h3><p>Start an AI career chat to see your sessions here.</p><button class="wc-start" style="font-size:14px;padding:11px 24px" onclick="switchPanel('chat',document.getElementById('nav-chat'));newChat()">Start Your First Session →</button></div>`;
+    return;
+  }
+  const list=document.createElement('div');list.className='r-list';
+  sessions.forEach(s=>{
+    const em={PCM:'🔧',PCB:'🩺',Commerce:'💼',Arts:'🎨'}[s.stream]||'📌';
+    const c=document.createElement('div');c.className='r-card';
+    c.innerHTML=`<div class="r-ic">${em}</div><div style="flex:1"><div class="r-title">${s.title}</div><div class="r-meta">${s.date} · ${s.stream||'Career Chat'}</div></div><div class="r-badge">${(s.careers||[]).length} Careers</div>`;
+    list.appendChild(c);
+  });
+  el.innerHTML='';el.appendChild(list);
+}
+
+function startChat(){
+  document.getElementById('chatWelcome').style.display='none';
+  document.getElementById('chatArea').style.display='flex';
+  document.getElementById('chatInWrap').style.display='block';
+  resetChat();
+  ai(`Hey <strong>${user.split(' ')[0]}!</strong> 👋 I'm your FuturePath AI — a personal career counsellor designed to understand you deeply and find your perfect career path.\n\nLet's begin with a few smart questions to build your profile!`);
+  setTimeout(askClass,700);
+}
+function newChat(){
+  resetChat();
+  switchPanel('chat',document.getElementById('nav-chat'));
+  document.getElementById('chatWelcome').style.display='flex';
+  document.getElementById('chatArea').style.display='none';
+  document.getElementById('chatInWrap').style.display='none';
+}
+function resetChat(){chatStep=0;answers={};const el=document.getElementById('chatMsgs');if(el)el.innerHTML='';}
+
+function ai(txt,btns,multi){
+  const c=document.getElementById('chatMsgs');
+  const m=document.createElement('div');m.className='msg ai';
+  if(btns){
+    const wrap=document.createElement('div');wrap.className='qr-wrap';
+    btns.forEach(b=>{
+      const btn=document.createElement('button');
+      btn.className='qr-btn';btn.textContent=b;
+      btn.onclick=()=>handleBtn(b,btn,wrap,multi);
+      wrap.appendChild(btn);
+    });
+    const bubble=document.createElement('div');bubble.className='msg-bub';
+    bubble.innerHTML=txt.replace(/\n/g,'<br/>');
+    bubble.appendChild(wrap);
+    m.innerHTML=`<div class="msg-ava">FP</div><div class="msg-inner"><div class="msg-name">FuturePath AI</div></div>`;
+    m.querySelector('.msg-inner').appendChild(bubble);
+  } else {
+    m.innerHTML=`<div class="msg-ava">FP</div><div class="msg-inner"><div class="msg-name">FuturePath AI</div><div class="msg-bub">${txt.replace(/\n/g,'<br/>')}</div></div>`;
+  }
+  c.appendChild(m);c.scrollTop=c.scrollHeight;
+}
+
+function umsg(txt){
+  const c=document.getElementById('chatMsgs');
+  const ini=user.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const m=document.createElement('div');m.className='msg user';
+  m.innerHTML=`<div class="msg-ava">${ini}</div><div class="msg-inner"><div class="msg-name">${user}</div><div class="msg-bub">${txt}</div></div>`;
+  c.appendChild(m);c.scrollTop=c.scrollHeight;
+}
+
+function typing(){
+  const c=document.getElementById('chatMsgs');
+  const t=document.createElement('div');t.className='msg ai';t.id='typing';
+  t.innerHTML=`<div class="msg-ava">FP</div><div class="msg-inner"><div class="typing-dot"><span></span><span></span><span></span></div></div>`;
+  c.appendChild(t);c.scrollTop=c.scrollHeight;
+}
+function rmTyping(){const t=document.getElementById('typing');if(t)t.remove();}
+
+let selectedMulti=[];
+function handleBtn(val,btn,wrap,multi){
+  if(multi){
+    if(btn.classList.contains('sel')){btn.classList.remove('sel');selectedMulti=selectedMulti.filter(v=>v!==val);}
+    else{btn.classList.add('sel');selectedMulti.push(val);}
+    if(!wrap.querySelector('.confirm-btn')){
+      const conf=document.createElement('button');
+      conf.className='qr-btn sel confirm-btn';conf.textContent='✓ Confirm';
+      conf.onclick=()=>{
+        if(!selectedMulti.length){toast('Pick at least one!','⚠️');return;}
+        wrap.querySelectorAll('.qr-btn').forEach(b=>{b.disabled=true;b.style.opacity='.45';});
+        const val=selectedMulti.join(', ');umsg(val);selectedMulti=[];typing();
+        setTimeout(()=>{rmTyping();process(val,true);},900);
+      };
+      wrap.appendChild(conf);
+    }
+  } else {
+    wrap.querySelectorAll('.qr-btn').forEach(b=>{b.disabled=true;b.style.opacity='.45';});
+    btn.classList.add('sel');btn.style.opacity='1';
+    umsg(val);typing();
+    setTimeout(()=>{rmTyping();process(val,false);},900);
+  }
+}
+
+function sendMsg(){
+  const inp=document.getElementById('chatIn');
+  const v=inp.value.trim();if(!v)return;
+  inp.value='';inp.style.height='auto';
+  umsg(v);typing();
+  setTimeout(()=>{rmTyping();process(v,false);},900);
+}
+document.addEventListener('input',e=>{
+  if(e.target.id==='chatIn'){e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,100)+'px';}
+});
+
+function askClass(){
+  ai('📌 <strong>What class or stage are you currently at?</strong>',['Class 10th','Class 11th','Class 12th','Graduate / Working Professional']);
+}
+
+function process(val,multi){
+  const v=val.toLowerCase();
+  if(chatStep===0){
+    answers.stage=val;
+    if(v.includes('10th')){answers.stageKey='10th';chatStep=1;ask10th_stream();}
+    else if(v.includes('11th')){answers.stageKey='11th';chatStep=10;ask11_12stream();}
+    else if(v.includes('12th')){answers.stageKey='12th';chatStep=20;ask11_12stream();}
+    else{answers.stageKey='grad';chatStep=30;askGrad_qual();}
+  }
+  else if(chatStep===1){answers.subjectLike=val;chatStep=2;askWorkType();}
+  else if(chatStep===2){answers.workType=val;chatStep=3;ask10th_exams();}
+  else if(chatStep===3){answers.examComfort=val;chatStep=4;askGoalType();}
+  else if(chatStep===4){answers.goal=val;chatStep=5;askPersonality();}
+  else if(chatStep===5){answers.personality=val;chatStep=6;ask10th_stream_final();}
+  else if(chatStep===10){answers.stream=detectStream(val);chatStep=11;ask12_interest();}
+  else if(chatStep===11){answers.subInterest=val;chatStep=12;askGoalType();}
+  else if(chatStep===12){answers.goal=val;chatStep=13;askStudyYears();}
+  else if(chatStep===13){answers.studyYears=val;chatStep=14;askPersonality();}
+  else if(chatStep===14){answers.personality=val;chatStep=15;askRiskLevel();}
+  else if(chatStep===15){answers.risk=val;chatStep=16;askWorkStyle();}
+  else if(chatStep===16){answers.workStyle=val;chatStep=17;showResults12();}
+  else if(chatStep===30){answers.qual=val;chatStep=31;askGrad_satisfied();}
+  else if(chatStep===31){answers.satisfied=val;chatStep=32;askGrad_interest();}
+  else if(chatStep===32){answers.gradInterest=detectStream(val);chatStep=33;askGoalType();}
+  else if(chatStep===33){answers.goal=val;chatStep=34;askOpenToLearn();}
+  else if(chatStep===34){answers.openLearn=val;chatStep=35;askWorkStyle();}
+  else if(chatStep===35){answers.workStyle=val;chatStep=36;showResultsGrad();}
+  else{aiFreechat(val);}
+}
+
+function detectStream(v){
+  v=v.toLowerCase();
+  if(v.includes('pcm')||v.includes('maths')||v.includes('math')||v.includes('engin')||v.includes('jee')||v.includes('physics'))return'PCM';
+  if(v.includes('pcb')||v.includes('bio')||v.includes('neet')||v.includes('med'))return'PCB';
+  if(v.includes('comm')||v.includes('finance')||v.includes('account'))return'Commerce';
+  if(v.includes('art')||v.includes('human')||v.includes('creativ')||v.includes('design'))return'Arts';
+  return'PCM';
+}
+
+function ask10th_stream(){ai('🔬 <strong>Which subjects do you enjoy the most?</strong>',['Maths & Science (Physics)','Biology & Science (Chemistry)','Accounts & Business Studies','Creative subjects (Art, Lit, History)']);}
+function askWorkType(){ai('💡 <strong>What type of work excites you?</strong>',['Building tech / coding','Helping people (medical)','Business / money','Creative / design work','Working for the nation (UPSC/Defence)']);}
+function ask10th_exams(){ai('🏆 <strong>Are you comfortable with highly competitive entrance exams like JEE/NEET?</strong>',['Yes! I love challenges','Maybe — I can try','Prefer a less competitive path']);}
+function askGoalType(){ai('🎯 <strong>What is your main career goal?</strong>',['High salary & growth','Job stability & security','Pursue my passion','Own a business','Make an impact on society']);}
+function askPersonality(){ai('🧠 <strong>How do you usually approach problems?</strong>',['Logical & analytical','Creative & imaginative','Practical & hands-on','People-focused & empathetic']);}
+function ask10th_stream_final(){
+  const sub=answers.subjectLike||'';
+  const wt=answers.workType||'';
+  let recStream='PCM';
+  if(sub.toLowerCase().includes('bio')||wt.toLowerCase().includes('med'))recStream='PCB';
+  else if(sub.toLowerCase().includes('acc')||wt.toLowerCase().includes('busi'))recStream='Commerce';
+  else if(sub.toLowerCase().includes('creat')||wt.toLowerCase().includes('creat')||wt.toLowerCase().includes('design'))recStream='Arts';
+  answers.stream=recStream;
+  const streamInfo={
+    PCM:{name:'Science (PCM)',desc:'Maths, Physics, Chemistry — best for Engineering, Technology, AI, Defence, ISRO',icon:'🔬'},
+    PCB:{name:'Science (PCB)',desc:'Physics, Chemistry, Biology — best for Medicine, Nursing, Pharmacy, Biotech',icon:'🩺'},
+    Commerce:{name:'Commerce',desc:'Accounts, Economics, Business — best for CA, Banking, MBA, Stock Market',icon:'💼'},
+    Arts:{name:'Arts & Humanities',desc:'Languages, Social Sciences, Creativity — best for Law, UPSC, Design, Psychology, Media',icon:'🎨'}
+  }[recStream];
+  chatStep=10;
+  ai(`Based on your answers, here's my recommendation:\n\n<strong>${streamInfo.icon} Recommended Stream: ${streamInfo.name}</strong>\n\n${streamInfo.desc}\n\nNow let me understand your interests better to find your ideal career...`);
+  setTimeout(()=>ask12_interest(),800);
+}
+
+function ask11_12stream(){ai('📚 <strong>Which stream are you in (or interested in)?</strong>',['Science PCM (Maths)','Science PCB (Biology)','Commerce / Finance','Arts / Humanities']);}
+function ask12_interest(){
+  const s=answers.stream;
+  if(s==='PCM')ai('💻 <strong>Which area within PCM interests you most?</strong>',['Computer Science / Software','AI & Data Science','Electronics / ECE','Mechanical Engineering','Civil Engineering','Electrical Engineering','Defence & Space (ISRO/Military)'],true);
+  else if(s==='PCB')ai('🩺 <strong>Which medical area calls to you?</strong>',['Medical (MBBS / Specialist Doctor)','Allied Health (Physio, Nursing, Radiology)','Pharmacy & Drug Research','Biotech & Life Sciences Research','Nutrition & Food Science'],true);
+  else if(s==='Commerce')ai('💰 <strong>Which commerce area interests you?</strong>',['Finance & Accounting (CA, CMA)','Investment & Stock Markets','Business & MBA','E-Commerce & Digital','Government Banking & Services'],true);
+  else ai('🎨 <strong>Which creative area excites you?</strong>',['Design & Visual Arts (UX, Fashion)','Media, Journalism & Content','Psychology & Social Work','Law','Government & Civil Services','Education & Teaching','Performing Arts & Sports'],true);
+}
+function askStudyYears(){ai('⏳ <strong>How many years are you willing to study / train?</strong>',['3–4 years','5–6 years','7+ years (fully committed)']);}
+function askRiskLevel(){ai('⚡ <strong>What difficulty level are you comfortable with for competitive exams?</strong>',['Easy — stable, less competition','Medium — balanced effort & reward','Hard — high competition, high reward','Very Hard — elite exams (JEE/NEET/UPSC/CA)']);}
+function askWorkStyle(){ai('🏢 <strong>Which work style fits you best?</strong>',['Structured (Govt/Corporate job)','Creative & flexible (startup/agency)','Independent (freelance/business)','Research & academia']);}
+
+function askGrad_qual(){ai('🎓 <strong>What is your current / highest qualification?</strong>',['B.Tech / B.E.','B.Sc','B.Com','B.A.','MBA / M.Tech / Other PG']);}
+function askGrad_satisfied(){ai('🔄 <strong>Are you satisfied with your current field?</strong>',['Yes, want to grow in same field','No, want to switch fields','Not sure — want to explore options']);}
+function askGrad_interest(){ai('🌍 <strong>What are you most interested in now?</strong>',['Technology & Data Science','Finance & Investment','Management & Leadership','Government & Civil Services','Creative & Design fields']);}
+function askOpenToLearn(){ai('📖 <strong>Are you open to upskilling / learning new things?</strong>',['Yes, fully committed to learning','Somewhat — prefer gradual upskill','Prefer career paths requiring minimal new learning']);}
+
+async function showResults12(){
+  ai('🧠 <strong>Analysing your profile with AI...</strong> Just a moment!');
+  typing();
+  const stream=answers.stream||'PCM';
+  const interest=answers.subInterest||'Computer Science';
+  const goal=answers.goal||'High salary';
+  const years=answers.studyYears||'3–4 years';
+  const risk=answers.risk||'Medium';
+  const personality=answers.personality||'Logical';
+  const workStyle=answers.workStyle||'Structured';
+  const domainKey=findBestDomain(stream,interest);
+  const pool=(DB[stream]&&DB[stream][domainKey])||[];
+  const diffMap={'Easy':1,'Medium':2,'Hard':3,'Very Hard':4};
+  const riskMap={Easy:1,'Easy — stable':1,'Easy — stable, less competition':1,Medium:2,'Medium — balanced effort & reward':2,'Hard — high competition, high reward':3,'Very Hard — elite exams (JEE/NEET/UPSC/CA)':4};
+  const ud=riskMap[risk]||2;
+  const filtered=pool.filter(c=>Math.abs((diffMap[c.lv]||2)-ud)<=1);
+  const careers=(filtered.length?filtered:pool).slice(0,5);
+  try{
+    const prompt=`You are FuturePath AI, India's top career counsellor. Analyse this student profile and provide personalised career guidance.
+
+STUDENT PROFILE:
+- Stage: ${answers.stageKey||'12th'}
+- Stream: ${stream}
+- Interests: ${interest}
+- Career Goal: ${goal}
+- Study Duration Willing: ${years}
+- Risk/Difficulty Level: ${risk}
+- Personality Type: ${personality}
+- Work Style Preference: ${workStyle}
+
+TOP CAREER MATCHES FROM DATABASE:
+${careers.map((c,i)=>`${i+1}. ${c.n} — ${c.d} — Salary: ${c.s} — Difficulty: ${c.lv}`).join('\n')}
+
+Please write a SHORT personalised summary (4-5 sentences) that:
+1. Starts with "Based on your profile, [Name would be replaced], you are..." type analysis
+2. Explains WHY these careers fit this specific person (not generic)  
+3. Gives one key actionable advice right now
+4. Mentions the #1 career pick and why it's perfect for them
+5. Ends with encouragement
+
+Use emojis. Be conversational, warm, and specific. Keep it under 180 words.`;
+
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();
+    const txt=(data.content||[]).map(b=>b.text||'').join('')||getDefaultInsight(stream,careers[0]);
+    rmTyping();
+    showProfileAndCareers(txt,careers,stream,domainKey);
+  } catch(e){
+    rmTyping();
+    showProfileAndCareers(getDefaultInsight(stream,careers[0]||{n:'Software Engineer'}),careers,stream,domainKey);
+  }
+}
+
+async function showResultsGrad(){
+  chatStep=100;
+  answers.stream=answers.gradInterest||'PCM';
+  await showResults12();
+}
+
+function getDefaultInsight(stream,topCareer){
+  const ins={
+    PCM:`Based on your PCM background and analytical mindset, you're perfectly positioned for India's highest-growth technology and engineering careers. 🔬 I strongly recommend <strong>${topCareer?.n||'Software Engineer'}</strong> as your top choice — the demand is enormous, salaries are exceptional, and India's tech industry is booming. Start building projects and practicing DSA right now. You've got what it takes — stay consistent! 🚀`,
+    PCB:`Your PCB focus and empathetic personality align beautifully with healthcare careers that combine science with human impact. 🩺 <strong>${topCareer?.n||'MBBS Doctor'}</strong> stands out as your strongest match — challenging but deeply rewarding. Consistency in NEET preparation over the next 2–3 years will be your key. Believe in the process and start today! 💪`,
+    Commerce:`Your commerce background combined with a strategic mindset opens doors to some of India's most financially rewarding careers. 💼 <strong>${topCareer?.n||'Chartered Accountant'}</strong> is your top recommendation — one of India's most respected professional qualifications with exceptional earning potential. Start your preparation systematically. Your financial future looks very bright! 📈`,
+    Arts:`Your creative and analytical nature combined with an Arts background gives you access to diverse, fulfilling careers. 🎨 <strong>${topCareer?.n||'UI/UX Designer'}</strong> combines creativity with technology, commands excellent salaries, and has massive demand in India's digital economy. Start building a portfolio today. The best opportunities await the most passionate! ✨`
+  };
+  return ins[stream]||ins.PCM;
+}
+
+function findBestDomain(stream,interest){
+  const i=interest.toLowerCase();
+  const domains=Object.keys(DB[stream]||{});
+  for(const d of domains){
+    const dk=d.toLowerCase();
+    if(i.includes(dk.split(' ')[0])||dk.includes(i.split(' ')[0])||i.includes(dk))return d;
+  }
+  return domains[0]||'Computer Science';
+}
+
+function showProfileAndCareers(insight,careers,stream,domain){
+  const c=document.getElementById('chatMsgs');
+  const m=document.createElement('div');m.className='msg ai';
+  const profHTML=`<div class="profile-card">
+    <h4>🧠 Your Career Profile</h4>
+    ${answers.stream?`<div class="profile-row"><span class="lbl">Stream</span><span>${answers.stream}</span></div>`:''}
+    ${answers.goal?`<div class="profile-row"><span class="lbl">Goal</span><span>${answers.goal}</span></div>`:''}
+    ${answers.personality?`<div class="profile-row"><span class="lbl">Personality</span><span>${answers.personality}</span></div>`:''}
+    ${answers.risk?`<div class="profile-row"><span class="lbl">Difficulty</span><span>${answers.risk.split(' ')[0]}</span></div>`:''}
+  </div>`;
+  const cardsHTML=careers.map((c,i)=>{
+    const match=96-i*4;
+    const rm=RMAPS[c.n];
+    const safeCareer=encodeURIComponent(JSON.stringify(c));
+    return `<div class="c-card" onclick="openCareer('${safeCareer}','${stream}')">
+      <div class="c-card-top">
+        <span class="c-emoji">${c.e}</span>
+        <div><div class="c-name">${c.n}</div><div class="c-degree">${c.d}</div></div>
+        <span class="c-match">⚡ ${match}% match</span>
+      </div>
+      <div class="c-pills">
+        <span class="c-pill">📝 ${c.x}</span>
+        <span class="c-pill g">💰 ${c.s}</span>
+        <span class="c-pill a">⚡ ${c.lv}</span>
+      </div>
+      ${rm?`<div style="margin-top:8px"><button class="qr-btn" style="font-size:12px;padding:5px 12px" onclick="event.stopPropagation();showRoadmap('${c.n.replace(/'/g,"\\'").replace(/"/g,'\\"')}')">📈 View Roadmap</button></div>`:''}
+    </div>`;
+  }).join('');
+  m.innerHTML=`<div class="msg-ava">FP</div><div class="msg-inner"><div class="msg-name">FuturePath AI</div><div class="msg-bub">
+    ${profHTML}
+    <p style="margin-bottom:12px">${insight}</p>
+    <strong style="color:var(--p3)">🏆 Your Top ${careers.length} Career Matches:</strong>
+    <div class="career-cards">${cardsHTML}</div>
+  </div></div>`;
+  c.appendChild(m);c.scrollTop=c.scrollHeight;
+  saveSession(`${domain||stream} Career Guide`,stream,careers.map(c=>c.n));
+  setTimeout(()=>{
+    ai('Great! Click any career card to explore it in detail, or click <strong>📈 View Roadmap</strong> on a career to see the full step-by-step journey!',['Show me the roadmap for #1','What are the top colleges?','Which has best salary?','How hard is the entrance exam?']);
+    chatStep=100;
+  },600);
+}
+
+// FIXED showRoadmap — uses new buildFlowchart function
+function showRoadmap(careerName){
+  const c=document.getElementById('chatMsgs');
+  const m=document.createElement('div');m.className='msg ai';
+  const rm=RMAPS[careerName];
+  let content='';
+  if (rm) {
+  rmHTML = buildFlowchart(career.n, rm);
+} else {
+  rmHTML = buildSimpleRoadmap(career);
+}Generic fallback roadmap
+    const career=Object.values(DB).flatMap(s=>Object.values(s).flat()).find(c=>c.n===careerName);
+    if(career){
+      content=buildSimpleRoadmap(career);
+    } else {
+      content=`<div class="roadmap-container">
+        <div class="flowchart-title">📈 Roadmap for ${careerName}</div>
+        <p style="color:var(--muted);font-size:13px">Research top colleges → Clear entrance exam → Complete your degree → Build experience through internships → Grow in your chosen career path. 🚀</p>
+      </div>`;
+    }
+  }
+  m.innerHTML=`<div class="msg-ava">FP</div><div class="msg-inner"><div class="msg-name">FuturePath AI</div><div class="msg-bub">${content}</div></div>`;
+  c.appendChild(m);
+  setTimeout(()=>{c.scrollTop=c.scrollHeight;},100);
+}
+
+// EXPLORE
+const STREAMS={
+  PCM:{em:'🔧',title:'Science — PCM (Engineering)',desc:'Software, AI, Electronics, Mechanical, Civil, Defence & more',cls:'sc-pcm'},
+  PCB:{em:'🩺',title:'Science — PCB (Medical)',desc:'Medicine, Healthcare, Pharmacy, Biotech & more',cls:'sc-pcb'},
+  Commerce:{em:'💼',title:'Commerce & Finance',desc:'CA, Investment Banking, MBA, Stock Market & more',cls:'sc-com'},
+  Arts:{em:'🎨',title:'Arts & Humanities',desc:'Design, Media, Law, Government, Psychology & more',cls:'sc-art'}
+};
+
+function buildExplore(){
+  const g=document.getElementById('streamGrid');g.innerHTML='';
+  Object.entries(STREAMS).forEach(([k,m])=>{
+    const total=Object.values(DB[k]).flat().length;
+    const c=document.createElement('div');c.className=`stream-card ${m.cls}`;
+    c.innerHTML=`<div class="sc-emoji">${m.em}</div><div class="sc-title">${m.title}</div><div class="sc-desc">${m.desc}</div><div class="sc-count">→ ${total} careers to explore</div>`;
+    c.onclick=()=>openStream(k);
+    g.appendChild(c);
+  });
+}
+
+function openStream(key){
+  document.getElementById('streamGrid').style.display='none';
+  const det=document.getElementById('streamDetail');det.classList.add('open');
+  const m=STREAMS[key];
+  document.getElementById('sdTitle').textContent=`${m.em} ${m.title}`;
+  document.getElementById('sdSub').textContent=m.desc;
+  const grid=document.getElementById('ceGrid');grid.innerHTML='';
+  Object.entries(DB[key]).forEach(([dom,careers])=>{
+    const sec=document.createElement('div');sec.className='domain-sec';
+    const dt=document.createElement('div');dt.className='dom-title';dt.innerHTML=`<span>${dom}</span><span style="color:var(--muted);font-size:10px">${careers.length} careers</span>`;
+    sec.appendChild(dt);
+    const cg=document.createElement('div');cg.className='careers-grid';
+    careers.forEach(c=>{
+      const card=document.createElement('div');card.className='ce-card';
+      card.innerHTML=`<div class="ce-emoji">${c.e}</div><div class="ce-name">${c.n}</div><div class="ce-deg">${c.d}</div><div class="ce-pills"><span class="ce-pill">📝 ${c.x}</span><span class="ce-pill">⚡ ${c.lv}</span></div><div class="ce-sal">💰 ${c.s}</div>`;
+      card.onclick=()=>openCareerFromExplore(c,key);
+      cg.appendChild(card);
+    });
+    sec.appendChild(cg);grid.appendChild(sec);
+  });
+}
+
+function closeSD(){
+  document.getElementById('streamDetail').classList.remove('open');
+  document.getElementById('streamGrid').style.display='grid';
+}
+
+// CAREER OVERLAY — uses buildFlowchart
+function openCareer(encoded,streamKey){
+  try{openCareerFromExplore(JSON.parse(decodeURIComponent(encoded)),streamKey);}catch(e){console.error(e);}
+}
+
+function openCareerFromExplore(career,streamKey){
+  activeCareer=career;ovHistory=[];
+  const rm=RMAPS[career.n];
+  const diffColor={Easy:'var(--acc)',Medium:'var(--p2)',Hard:'var(--acc2)','Very Hard':'var(--danger)'}[career.lv]||'var(--p2)';
+
+  let rmHTML='';
+  if(rm){
+    const steps=rm.steps;
+    let stepsHTML='';
+    steps.forEach((s,i)=>{
+      const isFinal=i===steps.length-1;
+      stepsHTML+=`
+        <div class="fc-row">
+          <div class="fc-box${isFinal?' final':''}">
+            <div class="fc-num">${isFinal?'🎯':(i+1)}</div>
+            <div class="fc-content">
+              <div class="fc-step-label">${isFinal?'GOAL':'STEP '+(i+1)}</div>
+              <div class="fc-step-title">${s.n}</div>
+              <div class="fc-step-desc">${s.d}</div>
+            </div>
+          </div>
+          ${!isFinal?`<div class="fc-connector"><div class="fc-line-v"></div></div>`:''}
+        </div>`;
+    });
+    const skillsHTML=rm.skills.map(sk=>`<span class="skill-pill">✓ ${sk}</span>`).join('');
+    rmHTML=`<div class="fc-wrap">${stepsHTML}</div>
+      <div class="fc-skills-section">
+        <div class="fc-skills-label">⚡ KEY SKILLS TO BUILD</div>
+        <div class="fc-skills-wrap">${skillsHTML}</div>
+      </div>`;
+  } else {
+    rmHTML=buildSimpleRoadmap(career).replace(/<div class="roadmap-container[^"]*">/, '').replace(/<div class="flowchart-title">.*?<\/div>/, '').slice(0,-6);
+    rmHTML=`<p style="color:var(--muted);font-size:13px;line-height:1.6">Research top colleges → Clear entrance exam (${career.x}) → Complete ${career.d} → Build experience with internships → Grow your career.</p>`;
+  }
+
+  document.getElementById('ovBody').innerHTML=`
+    <div class="ov-emoji">${career.e}</div>
+    <div class="ov-title">${career.n}</div>
+    <div class="ov-tags">
+      <span class="ov-tag">🎓 ${career.d}</span>
+      <span class="ov-tag">📝 ${career.x}</span>
+      <span class="ov-tag g">💰 ${career.s}</span>
+      <span class="ov-tag" style="color:${diffColor}">⚡ ${career.lv}</span>
+    </div>
+    <div class="ov-sec">
+      <h4>Career Roadmap</h4>
+      <div class="roadmap-container" style="margin:0">${rmHTML}</div>
+    </div>`;
+
+  const msgs=document.getElementById('ovMsgs');msgs.innerHTML='';
+  addOvMsg(`Hi <strong>${user.split(' ')[0]}</strong>! 👋 Ask me anything about <strong>${career.n}</strong> — top colleges, salary expectations, daily work life, future scope, or anything else!`,'ai');
+  ovHistory=[{role:'user',content:`Career: ${career.n}, Degree: ${career.d}, Entrance: ${career.x}, Salary: ${career.s}`},{role:'assistant',content:`I'll help you learn about the ${career.n} career in India! What would you like to know?`}];
+  document.getElementById('ovIn').value='';
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeOverlay(){document.getElementById('overlay').classList.remove('open');activeCareer=null;ovHistory=[];}
+
+function addOvMsg(txt,type){
+  const msgs=document.getElementById('ovMsgs');
+  const d=document.createElement('div');d.className=`ov-msg ${type}`;d.innerHTML=txt;
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+
+async function sendOvQ(){
+  const inp=document.getElementById('ovIn');
+  const q=inp.value.trim();if(!q)return;
+  inp.value='';
+  addOvMsg(q,'user');
+  const tp=document.createElement('div');tp.className='ov-msg ai';tp.id='ovTyping';
+  tp.innerHTML='<div class="typing-dot"><span></span><span></span><span></span></div>';
+  document.getElementById('ovMsgs').appendChild(tp);
+  document.getElementById('ovMsgs').scrollTop=9999;
+  ovHistory.push({role:'user',content:q});
+  try{
+    const sys=`You are FuturePath AI, India's expert career counsellor. The student is asking about: "${activeCareer?.n}" (Degree: ${activeCareer?.d}, Exam: ${activeCareer?.x}, Salary: ${activeCareer?.s}). Answer in 3–5 sentences with emojis. Focus on India-specific context — top colleges, salaries, entrance prep. Be encouraging and specific.`;
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sys,messages:ovHistory})});
+    const data=await res.json();
+    const txt=(data.content||[]).map(b=>b.text||'').join('')||getOvFallback(activeCareer?.n,q);
+    document.getElementById('ovTyping')?.remove();
+    addOvMsg(txt,'ai');
+    ovHistory.push({role:'assistant',content:txt});
+  } catch(e){
+    document.getElementById('ovTyping')?.remove();
+    addOvMsg(getOvFallback(activeCareer?.n,q),'ai');
+  }
+}
+
+function getOvFallback(career,q){
+  const v=q.toLowerCase();
+  if(v.includes('salary')||v.includes('earn'))return `💰 For <strong>${career}</strong> in India, freshers typically earn ₹4–8 LPA. Mid-career (3–5 years) brings ₹12–25 LPA. Senior roles at MNCs or product companies can reach ₹40L+ per annum. Upskilling and certifications significantly boost your earning potential!`;
+  if(v.includes('college')||v.includes('universit'))return `🏫 Top institutions for <strong>${career}</strong> include IITs, NITs, and top private colleges depending on the stream. Check the NIRF rankings annually for updated rankings. Your performance in entrance exams determines admission to top colleges.`;
+  if(v.includes('scope')||v.includes('future'))return `📈 The future scope for <strong>${career}</strong> in India is excellent! With India's rapid economic growth and digital transformation, demand for skilled professionals is skyrocketing. Specialization and certifications can further accelerate career growth.`;
+  return `🎯 <strong>${career}</strong> is a top career choice in India with strong growth prospects. Focus on building core skills, practical experience through internships, and networking with professionals. The Indian job market highly values consistent performers — start strong and stay consistent! 🚀`;
+}
+
+async function aiFreechat(msg){
+  const stream=answers.stream||'PCM';
+  const topCareer=answers.subInterest||'Software Engineering';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:`You are FuturePath AI, an expert Indian career counsellor. The student has chosen ${stream} stream with interest in ${topCareer}. Answer questions helpfully in 3–5 sentences. Focus on India-specific context (colleges, exams, salaries). Use emojis. Be encouraging and specific.`,messages:[{role:'user',content:msg}]})});
+    const data=await res.json();
+    const txt=(data.content||[]).map(b=>b.text||'').join('')||`Great question about ${topCareer}! This career has excellent prospects in India. Research top institutions, prepare well for entrance exams, and build your skills early. Feel free to ask anything specific! 🚀`;
+    ai(txt);
+  } catch(e){
+    ai(`Great question! ${topCareer} is an excellent career choice in India with strong growth prospects. Research top colleges, entrance requirements, and connect with professionals in the field. Ask me anything more specific! 🚀`);
+  }
+}
+
+function toast(msg,icon='✅'){
+  document.getElementById('toastIc').textContent=icon+' ';
+  document.getElementById('toastMsg').textContent=msg;
+  const t=document.getElementById('toast');t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+</script>
+</body>
+</html>
